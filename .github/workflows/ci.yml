@@ -2,28 +2,81 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, journal-extension ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, journal-extension ]
+  workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10.11"
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-repro.txt
           pip install -e . --no-deps
-
       - name: Run tests
         run: pytest tests/ -q
 
-      - name: Reproduction check (fig2-10, k=1)
-        run: python reproduction.py --k 1
+  reproduction-quick:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10.11"
+      - name: Install dependencies
+        run: |
+          pip install -r requirements-repro.txt
+          pip install -e . --no-deps
+      - name: Reproduce short policy points
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python reproduction.py --profile quick --jobs 2 --report reproduction-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproduction-quick
+          path: reproduction-report.json
+
+  reproduction-long:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        experiments: [fig14, fig15_long, realtrace_D, realtrace_E]
+        policy: [FCFS, PSF, AA, QBA]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10.11"
+      - name: Install dependencies
+        run: |
+          pip install -r requirements-repro.txt
+          pip install -e . --no-deps
+      - name: Reproduce complete long-stream policy points
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python reproduction.py --profile long --cases "${{ matrix.experiments }}-${{ matrix.policy }}" --jobs 1 --report reproduction-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reproduction-${{ matrix.experiments }}-${{ matrix.policy }}
+          path: reproduction-report.json

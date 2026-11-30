@@ -1,0 +1,236 @@
+{
+  "cfg_sim_snapshot": {
+    "admission_number": 100000,
+    "seed": 42,
+    "budget_tokens": 128,
+    "request_block_size": 8,
+    "KV_total_capacity": 8192,
+    "KV_safety_threshold": 0.7,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "ageing_measure": "history",
+    "label_threshold_percentail": 0.85,
+    "TN": 0.0,
+    "TP": 0.0,
+    "FN": 0.0,
+    "FP": 0.0,
+    "norm_ratio": 0.7,
+    "norm_loc": 100,
+    "norm_scale": 30,
+    "pareto_shape": 1.4,
+    "pareto_scale": 40,
+    "beta0": 3,
+    "beta1": 0.75,
+    "sigma": 0.3,
+    "prompt_len_cap": 4096,
+    "answer_len_cap": 4096,
+    "BT_BASE_C": 0.003,
+    "BT_SLOPE_A": 2e-05,
+    "BT_KNEE_B0": 64,
+    "BT_CONC_GAMMA": 0.0,
+    "BT_JITTER_STD": 0.0,
+    "BT_MIN": 0.0001,
+    "steady_state": {
+      "enabled": false,
+      "trim_ratio": 0.1
+    }
+  },
+  "batch_time_source": "engine_constants",
+  "args": {
+    "stage": "long",
+    "capacities_short": "8192,12288,16384,32768",
+    "scales_short": "0.5,1,2,4",
+    "length_short": 5000,
+    "seed_count_short": 100,
+    "capacities_long": "8192,32768",
+    "scales_long": "1,2",
+    "length_long": 100000,
+    "seed_count_long": 32,
+    "lambdas": "30,32,34,38",
+    "windows": 8,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "label_reference_n": 100000,
+    "plot_dir": "/root/autodl-tmp/qba-fig15/fig15-full-20261127/merged",
+    "seed_start": 42,
+    "ckpt_dir": null,
+    "resume": false,
+    "merge_dirs": "/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_42/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_43/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_44/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_45/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_46/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_47/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_48/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_49/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_50/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_51/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_52/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_53/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_54/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_55/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_56/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_57/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_58/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_59/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_60/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_61/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_62/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_63/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_64/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_65/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_66/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_67/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_68/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_69/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_70/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_71/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_72/ckpt,/autodl-fs/data/qba-runs/fig15-full-20261127/long/seed_73/ckpt",
+    "smoke": false
+  },
+  "git": {
+    "git_commit": null,
+    "git_dirty": null
+  },
+  "generated_at_utc": "2026-11-28T03:24:23Z",
+  "python_version": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "numpy_version": "1.26.4",
+  "npz_sha256": "8c75488e547fb85ed5945570301b50c1d4dc6b0f8bbb51d69f48dac8aca03289",
+  "config_path": "/autodl-fs/data/qba-runtime/fig15-opt-20261127/scripts/experiment/configs/sweep_kv_capacity_base.yaml",
+  "experiment": "kv_capacity_sensitivity_fixed_safety_ratio",
+  "stage": "long",
+  "sweep_policies": [
+    "FCFS",
+    "PSF",
+    "AA",
+    "QBA"
+  ],
+  "composition_scales": [
+    1.0,
+    2.0
+  ],
+  "lambdas": [
+    30.0,
+    32.0,
+    34.0,
+    38.0
+  ],
+  "capacities": [
+    8192,
+    32768
+  ],
+  "lengths": [
+    100000
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73
+  ],
+  "safety_ratio": 0.7,
+  "absolute_safety_gate": {
+    "8192": 5734.4,
+    "32768": 22937.6
+  },
+  "n_windows": 8,
+  "label_threshold_percentail": 0.85,
+  "normalization": "exact per-request total-token preservation (fig11 transform)",
+  "label_reference": {
+    "label_reference_n": 100000,
+    "n_ref": 100000,
+    "note": "label threshold taken from the full N_ref stream; short and long stages share the same N_ref threshold"
+  },
+  "prefix_consistency": "base stream generated once per (seed,lambda) at length N_ref; every N is its prefix; label threshold from the full N_ref transformed answers; capacities share the same requests/labels",
+  "prefix_diag_scope": "prefix_pi_s / prefix_n_short depend only on (seed,a,lambda,N); shape [n_seeds,n_a,n_lambda,n_N] (no K axis)",
+  "chi_pred_invariant": "chi_pred = N_short_hat / (k * N_long_hat) is unchanged across capacities: same stream, same labels, fixed k",
+  "stream_metric_scope": {
+    "waiting_at_arrival_stop": "start_service_time > t_last_arrival",
+    "unfinished_at_arrival_stop": "end_service_time > t_last_arrival (matches window backlog)",
+    "promotion_ratio": "N_prom / N_all",
+    "phi_Q": "N_prom / N_pred_long (matches fig12 phi_Q)"
+  },
+  "kv_metric_scope": {
+    "kv_hard_touch_rate": "fraction of batches with kv_peak >= KV_total_capacity (recorded only)",
+    "kv_gate_closed_rate": "fraction of batches with batch-start KV >= safety gate (r*K)",
+    "kv_peak_over_capacity": "batch kv_peak / KV_total_capacity",
+    "note": "out-of-capacity is recorded, not a real OOM recovery; do not read the change as eliminating OOM failures"
+  },
+  "exec_metric_scope": {
+    "exec_concurrent": "batch-start concurrent decode count (state.current_concurrent; all policies)",
+    "max_active_decode_nominal": "budget_tokens // request_block_size (=16)",
+    "exec_active_decode": "scheduler-time decode list length; QBA only (NaN for FCFS/PSF/AA); not the post-batch concurrency"
+  },
+  "mech_diag_enabled": true,
+  "checkpoint_schema": [
+    "seed",
+    "a",
+    "lambda",
+    "K",
+    "safety_ratio",
+    "N",
+    "policy",
+    "N_ref",
+    "source_version"
+  ],
+  "checkpoint": {
+    "mode": "per_seed_shard",
+    "ckpt_dir": null,
+    "resume": false,
+    "file_pattern": "{stage}_seed{seed:07d}.npz",
+    "atomic": "write .tmp.npz then os.replace",
+    "merge": "--merge-dirs validates identical coordinates and disjoint seeds before merging"
+  },
+  "source_version": {
+    "git_commit": "recorded in this meta under 'git'"
+  },
+  "invariant_note": "per-request total tokens preserved; K enters only KV_total_capacity; time windows cover [0, t_last_arrival] (drain separate); unique normal long admits computed from finished requests (pred long & not promoted)",
+  "base_git_commit": "6bf0c1fcb41c7ce7be421dbb66dd818c2058ccec",
+  "runtime_source_sha256": "7797edf1a0ad908e6a5121a45d7276c44ba07772a4b38905dca4a48ea6af0ddf",
+  "sharded_run": {
+    "base_commit": "6bf0c1fcb41c7ce7be421dbb66dd818c2058ccec",
+    "runtime_source_sha256": "7797edf1a0ad908e6a5121a45d7276c44ba07772a4b38905dca4a48ea6af0ddf",
+    "seed_start": 42,
+    "stages": {
+      "short": {
+        "seeds": 100,
+        "scales": [
+          0.5,
+          1,
+          2,
+          4
+        ],
+        "capacities": [
+          8192,
+          12288,
+          16384,
+          32768
+        ],
+        "N": 5000
+      },
+      "long": {
+        "seeds": 32,
+        "scales": [
+          1,
+          2
+        ],
+        "capacities": [
+          8192,
+          32768
+        ],
+        "N": 100000
+      }
+    },
+    "lambdas": [
+      30,
+      32,
+      34,
+      38
+    ],
+    "windows": 8,
+    "label_reference_n": 100000,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "safety_ratio": 0.7
+  },
+  "optimization_bundle": "repro",
+  "fig14_anchor_seeds_checked": 32
+}

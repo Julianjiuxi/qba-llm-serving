@@ -1,0 +1,118 @@
+{
+  "cfg_sim_snapshot": {
+    "admission_number": 5000,
+    "seed": 42,
+    "budget_tokens": 128,
+    "request_block_size": 8,
+    "KV_total_capacity": 8192,
+    "KV_safety_threshold": 0.7,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "ageing_measure": "history",
+    "label_threshold_percentail": 0.85,
+    "TN": 0.0,
+    "TP": 0.0,
+    "FN": 0.0,
+    "FP": 0.0,
+    "norm_ratio": 0.7,
+    "norm_loc": 100,
+    "norm_scale": 30,
+    "pareto_shape": 1.4,
+    "pareto_scale": 40,
+    "beta0": 3,
+    "beta1": 0.75,
+    "sigma": 0.3,
+    "prompt_len_cap": 4096,
+    "answer_len_cap": 4096,
+    "BT_BASE_C": 0.003,
+    "BT_SLOPE_A": 2e-05,
+    "BT_KNEE_B0": 64,
+    "BT_CONC_GAMMA": 0.0,
+    "BT_JITTER_STD": 0.0,
+    "BT_MIN": 0.0001,
+    "steady_state": {
+      "enabled": false,
+      "trim_ratio": 0.1
+    }
+  },
+  "batch_time_source": "engine_constants",
+  "args": {
+    "composition_scales": "0.5,1,2",
+    "p_values": "0.75,0.85,0.95",
+    "error_specs": "oracle,sl0.1,sl0.3,ls0.1,ls0.3",
+    "reference_load": 32.0,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "plot_dir": "/root/autodl-fs/qba-runs/fig12-full-20261124",
+    "out_prefix": "fig12",
+    "sim_admission_number": 5000,
+    "seed_start": 42,
+    "seed_count": 100
+  },
+  "git": {
+    "git_commit": "d52f49fe0c8f1454f3130d4fafcd308e0ef22420",
+    "git_dirty": false
+  },
+  "generated_at_utc": "2026-11-24T16:10:28Z",
+  "python_version": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "numpy_version": "1.26.4",
+  "npz_sha256": "c73d865ff3b2a656166e037f67415dc050acd637599dbe03b2b0d71680b85ada",
+  "config_path": "/autodl-fs/data/qba-llm-serving/scripts/experiment/configs/sweep_p_error_composition_base.yaml",
+  "experiment": "p_error_composition_joint",
+  "sweep_policies": [
+    "FCFS",
+    "PSF",
+    "AA",
+    "QBA"
+  ],
+  "composition_scales": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "percentiles": [
+    0.75,
+    0.85,
+    0.95
+  ],
+  "quota_k": 5,
+  "error_specs": {
+    "oracle": {
+      "epsilon_SL": 0.0,
+      "epsilon_LS": 0.0
+    },
+    "sl0.1": {
+      "epsilon_SL": 0.1,
+      "epsilon_LS": 0.0
+    },
+    "sl0.3": {
+      "epsilon_SL": 0.3,
+      "epsilon_LS": 0.0
+    },
+    "ls0.1": {
+      "epsilon_SL": 0.0,
+      "epsilon_LS": 0.1
+    },
+    "ls0.3": {
+      "epsilon_SL": 0.0,
+      "epsilon_LS": 0.3
+    }
+  },
+  "normalization": "exact per-request total-token preservation (fig11 transform)",
+  "answer_preserved": false,
+  "labels_recomputed": "oracle quantile on transformed answers; prediction errors injected afterward (never overwritten by the oracle recompute)",
+  "error_injection": "post-transform perturbation of predict_label",
+  "identity_anchor": "a=1, p=base, error=oracle (matches fig11/fig10 a=1)",
+  "phi_Q_definition": "PSFAQ_promoted_total / N_predicted_long",
+  "chi_pred_formula": "pi_s_pred / (k * (1 - pi_s_pred))",
+  "pi_s_pred_formula": "pi_S (1 - eps_SL) + (1 - pi_S) eps_LS",
+  "note_no_true_long_promotion": "promoted requests' true class is not recorded; true-long promotion fraction is NOT measured",
+  "sharded_run": {
+    "seed_count": 100,
+    "requests": 5000,
+    "seed_start": 42,
+    "experiment": "fig12-default-grid",
+    "commit": "d52f49fe0c8f1454f3130d4fafcd308e0ef22420",
+    "source_sha256": "fab79426f23ddec4638d192335c2f84d37609a0f469a073ee0ab5e49ce5ffbae"
+  }
+}

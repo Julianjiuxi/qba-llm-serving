@@ -1,4 +1,6 @@
-"""面向论文可复现性的回归测试。
+"""默认使用 freeze/manifest.json 的单策略单点回归，覆盖 fig2–15 与 realtrace A–E。
+
+旧整 seed 网格入口保留为 --mode legacy（或显式 --k），下文描述旧模式。
 
 用重构后的 LLM_in_Queuing 引擎重跑 fig2/fig3/fig4/fig5/fig6/fig7/fig8/fig9/fig10
 的 SIM 层实验，对前 k 个 seed（默认 k=1）逐 seed 与 freeze/ 下对应 npz 的同 seed 段
@@ -349,5 +351,20 @@ def main() -> None:
     print("ALL REPRODUCTION CHECKS PASSED")
 
 
+def cli():
+    """Default to fixed points; explicit --k preserves the historical CLI."""
+    mode_parser = argparse.ArgumentParser(add_help=False)
+    mode_parser.add_argument('--mode', choices=['points', 'legacy'], default=None)
+    mode, remaining = mode_parser.parse_known_args()
+    legacy = mode.mode == 'legacy' or (mode.mode is None and any(x == '--k' or x.startswith('--k=') for x in remaining))
+    if legacy:
+        print('LEGACY MODE: whole seed grids, fig2-10 only; may be expensive.')
+        sys.argv = [sys.argv[0]] + remaining
+        main()
+    else:
+        from scripts.reproduction_points import main as point_main
+        point_main(remaining)
+
+
 if __name__ == "__main__":
-    main()
+    cli()

@@ -19,8 +19,8 @@ result artifacts and a regression check.
   Azure LLM inference trace pipeline (`data/process.py`) and a real-trace
   driver (`scripts/real_trace_analysis.py`).
 - **Frozen results**: `freeze/` contains the exact `.npz` + `.json` artifacts
-  behind figures 2–6 and the real-trace study; `reproduction.py` re-runs the
-  engine and asserts numerical agreement against those artifacts.
+  behind figures 2–15 and the real-trace studies; `reproduction.py` re-runs selected
+  policy points and asserts numerical agreement against those artifacts.
 
 ## Repository layout
 
@@ -51,9 +51,9 @@ LLM_in_Queuing/
 ├── data/
 │   └── process.py             # download / sample / normalize / token-scale CLI
 ├── configs/                   # example top-level configs (conference/journal/…)
-├── freeze/                    # frozen artifacts (fig2–fig6 + real-trace results)
+├── freeze/                    # frozen artifacts, input windows and point manifest
 ├── tests/                     # pytest suite
-├── reproduction.py            # reproducibility regression check (fig2–fig6)
+├── reproduction.py            # single-policy/coordinate regression (legacy mode available)
 └── pyproject.toml
 ```
 
@@ -83,35 +83,64 @@ for the configured policy, and writes a 3×3 diagnostic figure to
 
 ## Frozen results & reproducibility
 
-`freeze/` holds the reference artifacts used in the paper:
-
-- `fig2_data.npz` / `fig2_meta.json` — lambda sweep (SIM + formula layers)
-- `fig3_data.npz` / `fig3_meta.json` — `quota_k` sweep
-- `fig4_data.npz` / `fig4_meta.json` — `gamma` sweep
-- `fig5_data.npz` / `fig5_meta.json` — `epsilonSL` sweep
-- `fig6_data.npz` / `fig6_meta.json` — `epsilonLS` sweep
-- `{FCFS,PSF,AA,QBA}_real_trace_results.npz` / `.json` — Azure real-trace study
-
-`reproduction.py` re-runs the refactored engine over the first `k` seeds of the
-SIM-layer sweeps and asserts bit-level closeness (default tolerance `1e-8`)
-against the corresponding `freeze/` segments:
+`freeze/` retains the complete NPZ + original metadata for fig2-14,
+fig15 short/long, and realtrace A-E. The older four-policy real-trace artifacts
+are preserved separately. `freeze/manifest.json` pins all 50 result/input files
+and lists 78 fixed policy/coordinate cases with their exact seed or window.
 
 ```bash
-# pinned numerical environment (see freeze/*_meta.json: Python 3.10.11, NumPy 1.26.4)
 pip install -r requirements-repro.txt
 pip install -e . --no-deps
-python reproduction.py --k 1
+python reproduction.py --profile quick --jobs 4 --report artifacts/reproduction-quick.json
+python reproduction.py --profile all --jobs 4 --report artifacts/reproduction-all.json
+python reproduction.py --profile all --list
+python reproduction.py --verify-only
+python reproduction.py --profile long --experiments fig14,fig15_long,realtrace_E --jobs 4
 ```
+
+The default `quick` profile selects 62 short points. Explicit `all` includes all 78 points;
+`long` selects the 16 complete long-stream points, which remain computationally
+expensive. Push/PR CI runs quick; workflow_dispatch additionally runs long groups.
+The runner executes exactly one simulation per case, comparing that policy's
+metrics and diagnostics against its slice of the full frozen results. Selected
+long streams keep all 100,000 requests and their original label-reference stream;
+realtrace uses the frozen loader output and original shared time scale. It does
+not require downloading the full week CSV. Input loading/scaling from the raw
+CSV is outside this point regression and remains covered by loader unit tests.
+
+Array shapes and NaN locations must match; numeric tolerance defaults to 1e-8.
+Point regression validates the selected cases, not every seed or grid coordinate.
+It uses the repository engine, including the numerically equivalent performance
+improvements now maintained in the main codebase; no external cloud patch is
+required. Original frozen metadata retains the versions and optimization provenance
+of the runs that produced the baselines.
+The old full-seed grids for fig2-10 remain available explicitly:
 
 ```bash
-python reproduction.py            # k=1
-python reproduction.py --k 3      # first 3 seeds
-python reproduction.py --tol 1e-6 # custom tolerance
+python reproduction.py --mode legacy --k 1
 ```
 
-It covers the seed-indexed `*_runs` arrays of `fig2`–`fig6` (formula-layer
-curves are deterministic and therefore not included). Warm-up / steady-state
-trimming is explicitly disabled to match how `freeze/` was generated.
+Explicit `--k` also retains the old behavior. Fig2's formula layer and the older
+four-policy real-trace files are archived but not part of the 78 point cases.
+See [the reproduction guide](docs/REPRODUCTION.md) for selection, checksums,
+process isolation, preserved long-stream semantics and baseline updates.
+
+History-based aging now maintains an incremental ordered history and computes
+unused mean/std diagnostics lazily, retaining the original NumPy 1.26 arithmetic
+and last-threshold snapshot semantics. Changes to an existing history prefix
+invalidate its cache; external lists and exceptional numeric inputs use the
+NumPy fallback. Experiment drivers also release consumed engine state before
+starting the next simulation. These changes preserve the experiment inputs and
+statistical definitions.
+
+Optional progress output is available with `QBA_HEARTBEAT=1`, for example:
+
+```bash
+QBA_HEARTBEAT=1 python reproduction.py --profile long --jobs 4
+```
+
+The heartbeat checks every 10,000 events and prints only when at least 30 seconds
+have elapsed; it is not a fixed wall-clock timer and does not affect results.
 
 ## Figure experiments (fig2–fig6)
 

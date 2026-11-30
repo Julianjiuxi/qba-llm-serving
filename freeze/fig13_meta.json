@@ -1,0 +1,91 @@
+{
+  "cfg_sim_snapshot": {
+    "admission_number": 5000,
+    "seed": 42,
+    "budget_tokens": 128,
+    "request_block_size": 8,
+    "KV_total_capacity": 8192,
+    "KV_safety_threshold": 0.7,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "ageing_measure": "history",
+    "label_threshold_percentail": 0.85,
+    "TN": 0.0,
+    "TP": 0.0,
+    "FN": 0.0,
+    "FP": 0.0,
+    "norm_ratio": 0.7,
+    "norm_loc": 100,
+    "norm_scale": 30,
+    "pareto_shape": 1.4,
+    "pareto_scale": 40,
+    "beta0": 3,
+    "beta1": 0.75,
+    "sigma": 0.3,
+    "prompt_len_cap": 4096,
+    "answer_len_cap": 4096,
+    "BT_BASE_C": 0.003,
+    "BT_SLOPE_A": 2e-05,
+    "BT_KNEE_B0": 64,
+    "BT_CONC_GAMMA": 0.0,
+    "BT_JITTER_STD": 0.0,
+    "BT_MIN": 0.0001,
+    "steady_state": {
+      "enabled": false,
+      "trim_ratio": 0.1
+    }
+  },
+  "batch_time_source": "engine_constants",
+  "args": {
+    "composition_scales": "0.5,1,2,4",
+    "lambdas": "26,32,38",
+    "gamma": 0.8,
+    "quota_k": 5,
+    "plot_dir": "/root/autodl-fs/qba-runs/fig13-full-20261124",
+    "out_prefix": "fig13",
+    "sim_admission_number": 5000,
+    "seed_start": 42,
+    "seed_count": 100
+  },
+  "git": {
+    "git_commit": "d52f49fe0c8f1454f3130d4fafcd308e0ef22420",
+    "git_dirty": false
+  },
+  "generated_at_utc": "2026-11-24T13:16:55Z",
+  "python_version": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "numpy_version": "1.26.4",
+  "npz_sha256": "7c77311255c5a8c2e03c933fb32b69a6be64f563946df49e4526713f7d2223de",
+  "config_path": "/autodl-fs/data/qba-llm-serving/scripts/experiment/configs/sweep_composition_load_base.yaml",
+  "experiment": "composition_load_migration",
+  "sweep_policies": [
+    "FCFS",
+    "PSF",
+    "AA",
+    "QBA"
+  ],
+  "composition_scales": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "lambdas": [
+    26.0,
+    32.0,
+    38.0
+  ],
+  "label_threshold_percentail": 0.85,
+  "normalization": "exact per-request total-token preservation (fig11 transform)",
+  "answer_preserved": false,
+  "labels_recomputed": "oracle quantile on transformed answers",
+  "identity_anchor": "a=1, lambda=32 (matches fig11 a=1, lambda=32)",
+  "invariant_note": "per-request total tokens are preserved; only the prefill/decode split changes with a, while lambda governs the arrival load",
+  "sharded_run": {
+    "seed_count": 100,
+    "requests": 5000,
+    "seed_start": 42,
+    "experiment": "fig13-default-grid",
+    "commit": "d52f49fe0c8f1454f3130d4fafcd308e0ef22420",
+    "source_sha256": "fab79426f23ddec4638d192335c2f84d37609a0f469a073ee0ab5e49ce5ffbae"
+  }
+}

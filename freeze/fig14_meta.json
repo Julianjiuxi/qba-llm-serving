@@ -1,0 +1,151 @@
+{
+  "cfg_sim_snapshot": {
+    "admission_number": 100000,
+    "seed": 42,
+    "budget_tokens": 128,
+    "request_block_size": 8,
+    "KV_total_capacity": 8192,
+    "KV_safety_threshold": 0.7,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "ageing_measure": "history",
+    "label_threshold_percentail": 0.85,
+    "TN": 0.0,
+    "TP": 0.0,
+    "FN": 0.0,
+    "FP": 0.0,
+    "norm_ratio": 0.7,
+    "norm_loc": 100,
+    "norm_scale": 30,
+    "pareto_shape": 1.4,
+    "pareto_scale": 40,
+    "beta0": 3,
+    "beta1": 0.75,
+    "sigma": 0.3,
+    "prompt_len_cap": 4096,
+    "answer_len_cap": 4096,
+    "BT_BASE_C": 0.003,
+    "BT_SLOPE_A": 2e-05,
+    "BT_KNEE_B0": 64,
+    "BT_CONC_GAMMA": 0.0,
+    "BT_JITTER_STD": 0.0,
+    "BT_MIN": 0.0001,
+    "steady_state": {
+      "enabled": false,
+      "trim_ratio": 0.1
+    }
+  },
+  "batch_time_source": "engine_constants",
+  "args": {
+    "composition_scales": "0.5,1,2,4",
+    "lambdas": "26,30,32,34,36,38,40",
+    "lengths": "5000,20000,100000",
+    "windows": 8,
+    "gamma": 0.8,
+    "quota_k": 5,
+    "mech_ks": "5",
+    "mech_n": null,
+    "label_reference_n": 100000,
+    "plot_dir": "/root/autodl-fs/qba-runs/fig14-full-20261125",
+    "out_prefix": "fig14",
+    "seed_start": 42,
+    "seed_count": 32,
+    "smoke": false
+  },
+  "git": {
+    "git_commit": null,
+    "git_dirty": null
+  },
+  "generated_at_utc": "2026-11-27T12:49:55Z",
+  "python_version": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "numpy_version": "1.26.4",
+  "npz_sha256": "39d3d5ca2ea08f7770a9347b9f8122a7ca8459f2f798946d4714a60f836bfdf0",
+  "config_path": "/autodl-fs/data/qba-runtime/fig14-opt-20261125/scripts/experiment/configs/sweep_long_stream_base.yaml",
+  "experiment": "long_stream_load_composition",
+  "sweep_policies": [
+    "FCFS",
+    "PSF",
+    "AA",
+    "QBA"
+  ],
+  "composition_scales": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "lambdas": [
+    26.0,
+    30.0,
+    32.0,
+    34.0,
+    36.0,
+    38.0,
+    40.0
+  ],
+  "lengths": [
+    5000,
+    20000,
+    100000
+  ],
+  "n_windows": 8,
+  "label_threshold_percentail": 0.85,
+  "normalization": "exact per-request total-token preservation (fig11 transform)",
+  "label_reference": {
+    "label_reference_n": 100000,
+    "n_ref": 100000,
+    "note": "label threshold taken from the full N_ref stream; staged top-ups of longer N keep shorter-stream labels unchanged"
+  },
+  "prefix_consistency": "base stream generated once per (seed,lambda) at length N_ref; every N is its prefix; label threshold taken from the full N_ref transformed answers",
+  "stream_metric_scope": {
+    "waiting_at_arrival_stop": "start_service_time > t_last_arrival",
+    "unfinished_at_arrival_stop": "end_service_time > t_last_arrival (matches window backlog)",
+    "promotion_ratio": "N_prom / N_all",
+    "phi_Q": "N_prom / N_pred_long (matches fig12 phi_Q)"
+  },
+  "mech_diag_enabled": true,
+  "mech_k_grid": {
+    "policy": "QBA",
+    "quota_ks": [
+      5
+    ],
+    "mech_n": 100000,
+    "note": "bypass mechanism stats swept over quota_k at fixed N (prefix)"
+  },
+  "invariant_note": "per-request total tokens are preserved; N differences come only from run length; time windows cover [0, t_last_arrival] (drain separate); debt batch decomposition includes the kv_gate_closed branch",
+  "base_git_commit": "e0c90523dae649d5fbd2a8a8f845bf3267b6b07e",
+  "runtime_source_sha256": "758a7b2c6209e2a24877327ae22d711ca3546bb18dd2fbd7f643dbb2a3961157",
+  "optimization_bundle": "repro",
+  "checkpoint_granularity": "one (seed,a,lambda,N,policy) or Tier2 quota point",
+  "sharded_run": {
+    "seed_count": 32,
+    "lengths": [
+      5000,
+      20000,
+      100000
+    ],
+    "lambdas": [
+      26,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40
+    ],
+    "windows": 8,
+    "mech_ks": [
+      5
+    ],
+    "label_reference_n": 100000,
+    "seed_start": 42,
+    "composition_scales": [
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "commit": "e0c90523dae649d5fbd2a8a8f845bf3267b6b07e",
+    "source_sha256": "758a7b2c6209e2a24877327ae22d711ca3546bb18dd2fbd7f643dbb2a3961157"
+  }
+}
