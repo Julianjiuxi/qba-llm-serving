@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import heapq
+import os
+import time
 from typing import Callable
 
 from llm_in_queuing.types import Request, BatchEvent, EngineState
 from llm_in_queuing.workload import generate_heapq
-from llm_in_queuing.state import init_simulator_state
+from llm_in_queuing.state import HistoryStatsState, init_simulator_state
 from llm_in_queuing.engine import handle_batch_event, handle_arrival_event
 from llm_in_queuing.metrics import metrics_calculate
 
@@ -60,7 +62,17 @@ def run(cfg: dict, return_state: bool = False):
 
     schedule = _get_scheduler(str(cfg.get("schedule_method", "FCFS")))
 
+    # Optional progress logging; never changes simulated time or scheduling.
+    heartbeat = os.environ.get("QBA_HEARTBEAT", "").lower() in {"1", "true", "yes"}
+    heartbeat_last = time.monotonic()
+    heartbeat_events = 0
     while heap or (not state.engine_isbusy and (state.wait_queue or state.current_batch_decode)):
+        heartbeat_events += 1
+        if heartbeat and heartbeat_events % 10000 == 0 and time.monotonic() - heartbeat_last >= 30:
+            print(f"HEARTBEAT policy={state.schedule_method} sim_time={state.current_time:.6f} "
+                  f"finished={len(state.finished_queue)}/{cfg.get('admission_number', '?')} "
+                  f"waiting={len(state.wait_queue)} batches={state.itr}", flush=True)
+            heartbeat_last = time.monotonic()
         ev = None
         if heap:
             key, _, ev = heapq.heappop(heap)
@@ -90,6 +102,9 @@ def run(cfg: dict, return_state: bool = False):
                 break
 
     if return_state:
+        if isinstance(state, HistoryStatsState):
+            # Expose a complete diagnostic snapshot, including vars(state).
+            state._materialize_history_stats()
         return metrics_calculate(state), state
     return metrics_calculate(state)
 

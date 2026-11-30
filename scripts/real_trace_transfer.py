@@ -548,6 +548,7 @@ def _run_cell(cfg: dict, gen, policies: list[str], w: int, kv_capacity: int) -> 
                 wa, edges = _window_arrays(state.finished_queue, state.batch_list, w, mode)
                 win[mode] = (wa, edges)
             out[pol] = {"rec": rec, "window": win, "finished": state.finished_queue}
+            del state  # Free batch snapshots before the next policy allocates them.
     finally:
         simulator.generate_heapq = original
     return out
